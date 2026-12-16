@@ -27,8 +27,10 @@ pipeline {
 }
 
         stage('SonarQube Analysis') {
-            steps {
-                echo 'SonarQube analysis will be configured next'
+    steps {
+        script {
+            withSonarQubeEnv('SonarQube') {
+                bat 'sonar-scanner'
             }
         }
     }
