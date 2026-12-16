@@ -29,8 +29,9 @@ pipeline {
         stage('SonarQube Analysis') {
     steps {
         script {
+            def scannerHome = tool 'SonarScanner'
             withSonarQubeEnv('SonarQube') {
-                bat 'sonar-scanner'
+                bat "\"${scannerHome}\\bin\\sonar-scanner.bat\""
             }
         }
     }
