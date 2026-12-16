@@ -21,17 +21,19 @@ pipeline {
         }
 
         stage('Install Dependencies') {
-    steps {
-        echo 'No external dependencies required'
-    }
-}
+            steps {
+                echo 'No external dependencies required'
+            }
+        }
 
         stage('SonarQube Analysis') {
-    steps {
-        script {
-            def scannerHome = tool 'SonarScanner'
-            withSonarQubeEnv('SonarQube') {
-                bat "\"${scannerHome}\\bin\\sonar-scanner.bat\""
+            steps {
+                script {
+                    def scannerHome = tool 'SonarScanner'
+                    withSonarQubeEnv('SonarQube') {
+                        bat "\"${scannerHome}\\bin\\sonar-scanner.bat\""
+                    }
+                }
             }
         }
     }
