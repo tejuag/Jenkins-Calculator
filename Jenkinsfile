@@ -21,10 +21,10 @@ pipeline {
         }
 
         stage('Install Dependencies') {
-            steps {
-                bat '"%PYTHON%" -m pip install -r requirements.txt'
-            }
-        }
+    steps {
+        echo 'No external dependencies required'
+    }
+}
 
         stage('SonarQube Analysis') {
             steps {
