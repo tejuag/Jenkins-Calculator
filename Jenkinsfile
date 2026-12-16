@@ -2,58 +2,30 @@
 pipeline {
     agent any
 
-    tools {
-        jdk 'JDK17'
-        maven 'Maven3'
-    }
-
     stages {
-
-        stage('Git Checkout') {
+        stage('GitHub Checkout') {
             steps {
+                echo 'Getting source code from GitHub'
                 checkout scm
             }
         }
 
-        stage('Build') {
+        stage('Python Version') {
             steps {
-                echo 'Building Java project'
-                bat 'mvn clean compile'
+                bat 'python --version'
             }
         }
 
-        stage('Test') {
+        stage('Install Dependencies') {
             steps {
-                echo 'Executing test cases'
-                bat 'mvn test'
-            }
-        }
-
-        stage('Package') {
-            steps {
-                echo 'Creating application package'
-                bat 'mvn package'
+                bat 'python -m pip install -r requirements.txt'
             }
         }
 
         stage('SonarQube Analysis') {
             steps {
-                echo 'Analyzing source code'
-
-                withSonarQubeEnv('SonarQube') {
-                    bat 'mvn sonar:sonar -Dsonar.projectKey=Jenkins-Calculator'
-                }
+                echo 'SonarQube analysis will be configured next'
             }
-        }
-    }
-
-    post {
-        success {
-            echo 'Pipeline executed successfully'
-        }
-
-        failure {
-            echo 'Pipeline execution failed'
         }
     }
 }
